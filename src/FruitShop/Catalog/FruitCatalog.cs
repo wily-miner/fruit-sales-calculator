@@ -32,7 +32,7 @@ public sealed class FruitCatalog
 
     /// <summary>The shop's standard stock, as described in the brief.</summary>
     public static FruitCatalog CreateDefault() => new FruitCatalog()
-        .Register(new Fruit("Apple", new PerKilogramPricing(2.00m)))
+        .Register(new Fruit("Apple", new XmasDiscount(new PerKilogramPricing(2.00m), TimeProvider.System)))
         .Register(new Fruit("Banana", new PerItemPricing(0.30m)))
         .Register(new Fruit("Cherry",
             new ThresholdPercentageDiscount(

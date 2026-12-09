@@ -1,11 +1,12 @@
 using FruitShop.Catalog;
 using FruitShop.Domain;
+using FruitShop.Tests.Support;
 
 namespace FruitShop.Tests.Domain;
 
 public class OrderPrinterTests
 {
-    private readonly FruitCatalog _catalog = FruitCatalog.CreateDefault();
+    private readonly FruitCatalog _catalog = FruitCatalog.CreateDefault(StubTimeProvider.At(2026, 12, 15));
 
     [Fact]
     public void Format_ContainsEachLineAndTheTotal()
@@ -14,7 +15,8 @@ public class OrderPrinterTests
         var order = new Order()
             .Add(_catalog.Get("Apple"), 1.5m)
             .Add(_catalog.Get("Banana"), 6)
-            .Add(_catalog.Get("Cherry"), 3m);
+            .Add(_catalog.Get("Cherry"), 3m)
+            .Add(_catalog.Get("Chestnut"), 2m);
 
         // Act
         var text = OrderPrinter.Format(order);
@@ -26,8 +28,10 @@ public class OrderPrinterTests
         Assert.Contains("$    1.80", text);
         Assert.Contains("Cherry", text);
         Assert.Contains("$   13.50", text);
+        Assert.Contains("Chestnut", text);
+        Assert.Contains("$    9.00", text);
         Assert.Contains("TOTAL", text);
-        Assert.Contains("$   18.30", text);
+        Assert.Contains("$   27.30", text);
     }
 
     [Fact]

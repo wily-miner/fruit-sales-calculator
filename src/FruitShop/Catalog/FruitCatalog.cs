@@ -31,12 +31,15 @@ public sealed class FruitCatalog
     public bool TryGet(string name, out Fruit fruit) => _fruits.TryGetValue(name, out fruit!);
 
     /// <summary>The shop's standard stock, as described in the brief.</summary>
-    public static FruitCatalog CreateDefault() => new FruitCatalog()
-        .Register(new Fruit("Apple", new XmasDiscount(new PerKilogramPricing(2.00m), TimeProvider.System)))
+    public static FruitCatalog CreateDefault(TimeProvider? timeProvider = null) => new FruitCatalog()
+        .Register(new Fruit("Apple", new PerKilogramPricing(2.00m)))
         .Register(new Fruit("Banana", new PerItemPricing(0.30m)))
         .Register(new Fruit("Cherry",
             new ThresholdPercentageDiscount(
                 new PerKilogramPricing(5.00m),
                 threshold: 2m,
-                discountPercent: 10m)));
+                discountPercent: 10m)))
+        .Register(new Fruit("Chestnut",
+            new XmasDiscount(
+                new PerKilogramPricing(5.00m), timeProvider)));
 }

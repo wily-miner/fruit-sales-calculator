@@ -13,7 +13,7 @@ public class FruitCatalogTests
         var catalog = FruitCatalog.CreateDefault();
 
         // Assert
-        Assert.Equal(new[] { "Apple", "Banana", "Cherry" }, catalog.All.Select(f => f.Name).OrderBy(n => n));
+        Assert.Equal(new[] { "Apple", "Banana", "Cherry", "Chestnut"}, catalog.All.Select(f => f.Name).OrderBy(n => n));
     }
 
     [Theory]

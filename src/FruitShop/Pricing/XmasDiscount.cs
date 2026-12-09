@@ -26,17 +26,16 @@ public sealed class XmasDiscount : IPricingStrategy
     /// <param name="discountPercent">Percentage off, between 0 and 100. Defaults to 10.</param>
     public XmasDiscount(
         IPricingStrategy inner,
-        TimeProvider timeProvider,
+        TimeProvider? timeProvider,
         decimal discountPercent = DefaultDiscountPercent)
     {
         ArgumentNullException.ThrowIfNull(inner);
-        ArgumentNullException.ThrowIfNull(timeProvider);
 
         if (discountPercent is < 0 or > 100)
             throw new ArgumentOutOfRangeException(nameof(discountPercent), "Discount must be between 0 and 100.");
 
         _inner = inner;
-        _timeProvider = timeProvider;
+        _timeProvider = timeProvider ?? TimeProvider.System;
         _discountPercent = discountPercent;
     }
 

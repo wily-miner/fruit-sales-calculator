@@ -1,0 +1,21 @@
+# Build output - do not submit compiled output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+TestResults/
+*.dll
+*.exe
+*.pdb
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+
+# OS
+.DS_Store
+Thumbs.db
